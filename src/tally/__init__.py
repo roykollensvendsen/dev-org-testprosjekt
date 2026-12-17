@@ -1,4 +1,4 @@
-"""Count words in a text."""
+"""Count words, lines and characters in a text."""
 
 import string
 import unicodedata
@@ -33,3 +33,9 @@ def _strip_punctuation(word: str) -> str:
 
 def _is_punctuation(char: str) -> bool:
     return char in string.punctuation or unicodedata.category(char).startswith("P")
+
+
+def count_lines(text: str) -> int:
+    """The number of lines in ``text``; a last line needs no newline to count."""
+    has_open_last_line = text != "" and not text.endswith("\n")
+    return text.count("\n") + has_open_last_line
