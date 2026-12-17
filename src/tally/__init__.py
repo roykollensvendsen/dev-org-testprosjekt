@@ -10,6 +10,11 @@ def count_words(text: str) -> int:
     return len(text.split())
 
 
+def count_chars(text: str) -> int:
+    r"""The number of characters in ``text``, not counting ``\n`` and ``\r``."""
+    return len(text) - text.count("\n") - text.count("\r")
+
+
 def top_words(text: str, n: int) -> list[str]:
     """The ``n`` most common words in ``text``, most common first.
 
